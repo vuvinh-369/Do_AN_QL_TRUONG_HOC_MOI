@@ -1,0 +1,64 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Giangvien
+
+@{
+    ViewData["Title"] = "Chi Tiết Giảng Viên";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-info fw-bold"><i class="fa-solid fa-address-card"></i> Hồ Sơ Giảng Viên</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light w-30 p-3"><i class="fa-solid fa-id-badge text-muted me-2"></i> Mã Giảng Viên</th>
+                            <td class="fw-bold text-primary p-3">@Model.MaGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-user text-muted me-2"></i> Họ và Tên</th>
+                            <td class="p-3 fw-bold fs-5">@Model.TenGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-building-columns text-muted me-2"></i> Thuộc Khoa</th>
+                            <td class="p-3">
+                                <span class="badge bg-info text-white p-2">@(Model.Khoa?.TenKhoa ?? "Chưa phân khoa")</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-calendar-days text-muted me-2"></i> Ngày Sinh</th>
+                            <td class="p-3">@(Model.NgaySinhGv?.ToString("dd/MM/yyyy"))</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-venus-mars text-muted me-2"></i> Giới Tính</th>
+                            <td class="p-3">@Model.GtGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-envelope text-muted me-2"></i> Email</th>
+                            <td class="p-3 text-primary">@Model.EmailGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-phone text-muted me-2"></i> Số Điện Thoại</th>
+                            <td class="p-3">@Model.SdtGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-location-dot text-muted me-2"></i> Địa Chỉ</th>
+                            <td class="p-3">@Model.DiaChiGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3 text-danger"><i class="fa-solid fa-key text-danger me-2"></i> Tên Đăng Nhập</th>
+                            <td class="p-3 fw-bold text-danger">@(Model.TaiKhoan?.TenDangNhap ?? "Lỗi tài khoản")</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white border-0 text-end p-3">
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-pen-to-square"></i> Cập nhật hồ sơ</a>
+            </div>
+        </div>
+    </div>
+</div>

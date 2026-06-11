@@ -1,0 +1,72 @@
+@model Do_AN_QL_TRUONG_HOC.Models.Taikhoan
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Taikhoan</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="TenDangNhap" class="control-label"></label>
+                <input asp-for="TenDangNhap" class="form-control" />
+                <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MatKhau" class="control-label"></label>
+                <input asp-for="MatKhau" class="form-control" />
+                <span asp-validation-for="MatKhau" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GmailTk" class="control-label"></label>
+                <input asp-for="GmailTk" class="form-control" />
+                <span asp-validation-for="GmailTk" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="VaiTro" class="control-label"></label>
+                <input asp-for="VaiTro" class="form-control" />
+                <span asp-validation-for="VaiTro" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TrangThaiTk" class="control-label"></label>
+                <input asp-for="TrangThaiTk" class="form-check-input" />
+                <span asp-validation-for="TrangThaiTk" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Giangviens" class="control-label"></label>
+                <input asp-for="Giangviens" class="form-control" />
+                <span asp-validation-for="Giangviens" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sinhviens" class="control-label"></label>
+                <input asp-for="Sinhviens" class="form-control" />
+                <span asp-validation-for="Sinhviens" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Thongbaos" class="control-label"></label>
+                <input asp-for="Thongbaos" class="form-control" />
+                <span asp-validation-for="Thongbaos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

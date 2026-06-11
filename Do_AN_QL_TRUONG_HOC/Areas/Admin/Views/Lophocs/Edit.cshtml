@@ -1,0 +1,52 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Lophoc
+
+@{
+    ViewData["Title"] = "Cập Nhật Lớp Học";
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #0d6efd;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> Cập Nhật Thông Tin Lớp</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-group mb-4">
+                        <label asp-for="MaLop" class="control-label fw-bold mb-2">Mã Lớp Học</label>
+                        <input asp-for="MaLop" class="form-control p-2" />
+                        <span asp-validation-for="MaLop" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="TenLop" class="control-label fw-bold mb-2">Tên Lớp Học</label>
+                        <input asp-for="TenLop" class="form-control p-2" />
+                        <span asp-validation-for="TenLop" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="KhoaId" class="control-label fw-bold mb-2">Khoa Quản Lý</label>
+                        <select asp-for="KhoaId" class="form-select p-2" asp-items="ViewBag.KhoaId"></select>
+                        <span asp-validation-for="KhoaId" class="text-danger"></span>
+                    </div>
+
+                    <hr class="text-muted" />
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-check"></i> Lưu Thay Đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

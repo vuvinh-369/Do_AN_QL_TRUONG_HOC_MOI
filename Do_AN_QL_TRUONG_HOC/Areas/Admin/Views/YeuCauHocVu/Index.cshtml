@@ -1,0 +1,118 @@
+﻿@model IEnumerable<Do_AN_QL_TRUONG_HOC.Models.Yecauhocvu>
+
+@{
+    ViewData["Title"] = "Quản lý Hỗ trợ học vụ";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml"; // Đảm bảo đúng tên Layout Admin của bạn
+}
+
+<div class="container-fluid mt-3 px-0">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+        <h4 class="text-danger fw-bold mb-0">
+            <i class="fa-solid fa-headset me-2"></i> Tiếp Nhận Yêu Cầu Từ Sinh Viên
+        </h4>
+
+        <form method="get" class="d-flex">
+            <select name="filter" class="form-select shadow-sm" onchange="this.form.submit()">
+                @if (ViewBag.CurrentFilter == "all")
+                {
+                    <option value="all" selected>Tất cả yêu cầu</option>
+                }
+                else
+                {
+                    <option value="all">Tất cả yêu cầu</option>
+                }
+                @if (ViewBag.CurrentFilter == "pending")
+                {
+                    <option value="pending" selected>Chưa xử lý</option>
+                }
+                else
+                {
+                    <option value="pending">Chưa xử lý</option>
+                }
+                @if (ViewBag.CurrentFilter == "processed")
+                {
+                    <option value="processed" selected>Đã xử lý</option>
+                }
+                else
+                {
+                    <option value="processed">Đã xử lý</option>
+                }
+            </select>
+        </form>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="card border-0 shadow-sm mb-4" style="border: 1px solid #e0e0e0 !important; border-radius: 8px;">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <h5 class="fw-bold text-dark mb-2">[@item.LoaiYcHv] @item.TieuDeYcHv</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="fa-solid fa-user-graduate me-1"></i> @item.SinhVien?.TenSv (@item.SinhVien?.MaSv)
+                                <span class="mx-2">|</span>
+                                <i class="fa-solid fa-clock me-1"></i> @(item.NgayGuiYcHv?.ToString("dd/MM/yyyy HH:mm"))
+                            </div>
+                            <div class="p-3 bg-light border rounded text-dark">
+                                @item.NoiDungYcHv
+                            </div>
+                        </div>
+
+                        <div class="col-md-5 mt-3 mt-md-0 d-flex flex-column justify-content-center">
+
+                            @if (item.TrangThai == null || item.TrangThai == 0)
+                            {
+                                <form asp-action="XuLyYeuCau" method="post" class="h-100 d-flex flex-column">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <textarea name="phanHoi" class="form-control mb-2 flex-grow-1" rows="3" placeholder="Nhập lý do duyệt/từ chối (Tùy chọn)..." style="resize: none;"></textarea>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button type="submit" name="actionType" value="duyet" class="btn btn-success fw-bold px-4">
+                                            <i class="fa-solid fa-check me-1"></i> Duyệt
+                                        </button>
+                                        <button type="submit" name="actionType" value="tuchoi" class="btn btn-danger fw-bold px-4">
+                                            <i class="fa-solid fa-ban me-1"></i> Từ chối
+                                        </button>
+                                    </div>
+                                </form>
+                            }
+                            else
+                            {
+                                <div class="text-end mb-2">
+                                    @if (item.TrangThai == 1)
+                                    {
+                                        <span class="badge bg-success fs-6 py-2 px-3 shadow-sm"><i class="fa-solid fa-check-circle me-1"></i> Đã Phê Duyệt</span>
+                                    }
+                                    else if (item.TrangThai == 2)
+                                    {
+                                        <span class="badge bg-danger fs-6 py-2 px-3 shadow-sm"><i class="fa-solid fa-times-circle me-1"></i> Đã Từ Chối</span>
+                                    }
+                                </div>
+                                <div class="p-3 rounded" style="background-color: #f8f9fa;">
+                                    <strong class="text-dark">Phản hồi:</strong>
+                                    <span class="text-muted">@(string.IsNullOrEmpty(item.PhanHoi) ? "Không có phản hồi thêm." : item.PhanHoi)</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="fa-solid fa-inbox fa-4x mb-3 text-secondary opacity-50"></i>
+            <h5>Không có yêu cầu học vụ nào</h5>
+        </div>
+    }
+</div>

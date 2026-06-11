@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EduManager Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* --- CẤU HÌNH SIDEBAR GRADIENT --- */
+        .sidebar {
+            height: 100vh;
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            /* Dải màu Gradient giống trang Login */
+            background: linear-gradient(135deg, #8A72F6 0%, #61A4F4 100%);
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+
+            /* Chữ của các menu item */
+            .sidebar a {
+                padding: 12px 20px;
+                text-decoration: none;
+                font-size: 15px;
+                color: rgba(255, 255, 255, 0.85); /* Trắng hơi mờ để nhìn dịu mắt */
+                display: block;
+                transition: all 0.3s ease;
+                margin: 2px 10px;
+                border-radius: 6px;
+            }
+
+                /* Hiệu ứng khi di chuột hoặc menu đang kích hoạt */
+                .sidebar a:hover, .sidebar a.active {
+                    color: white;
+                    background-color: rgba(255, 255, 255, 0.2); /* Nền kính mờ */
+                    backdrop-filter: blur(5px);
+                    transform: translateX(3px); /* Nhích nhẹ sang phải cho có sức sống */
+                }
+
+            /* Thương hiệu / Logo */
+            .sidebar .brand {
+                font-size: 22px;
+                font-weight: bold;
+                color: white;
+                text-align: center;
+                margin-bottom: 20px;
+                letter-spacing: 1px;
+            }
+
+        /* Tiêu đề các mục nhỏ (Quản lý đào tạo, Hệ thống...) */
+        .sidebar-heading {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: bold;
+        }
+
+        /* Cấu hình Nội dung chính */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar shadow">
+        <div class="brand">
+            <i class="fa-solid fa-graduation-cap text-white"></i> EDUMANAGER
+            <p style="font-size: 12px; color: rgba(255, 255, 255, 0.75); font-weight: normal; margin-top: 5px;">Hệ thống Quản lý Trường học</p>
+        </div>
+
+        <a href="/Admin/Home"><i class="fa-solid fa-gauge me-2"></i> Bảng điều khiển</a>
+        <a asp-area="Admin" asp-controller="YeuCauHocVu" asp-action="Index">
+            <i class="fa-solid fa-headset me-2"></i> Xử lý Hỗ trợ học vụ
+        </a>
+
+        <a asp-area="Admin" asp-controller="ThongBao" asp-action="Index">
+            <i class="fa-solid fa-bell me-2"></i> Quản lý thông báo
+        </a>
+
+        <p class="ps-3 mt-4 mb-2 text-uppercase sidebar-heading">Quản lý đào tạo</p>
+        <a href="/Admin/Khoas"><i class="fa-solid fa-building-columns me-2"></i> Khoa đào tạo</a>
+        <a href="/Admin/Lophocs"><i class="fa-solid fa-users-rectangle me-2"></i> Lớp học</a>
+        <a href="/Admin/Monhocs"><i class="fa-solid fa-book me-2"></i> Môn học</a>
+
+        <p class="ps-3 mt-4 mb-2 text-uppercase sidebar-heading">Nhân sự & Sinh viên</p>
+        <a href="/Admin/Giangviens"><i class="fa-solid fa-chalkboard-user me-2"></i> Giảng viên</a>
+        <a href="/Admin/Sinhviens"><i class="fa-solid fa-user-graduate me-2"></i> Sinh viên</a>
+
+        <p class="ps-3 mt-4 mb-2 text-uppercase sidebar-heading">Học vụ</p>
+        <a href="/Admin/Phancongs"><i class="fa-solid fa-calendar-days me-2"></i> Lịch dạy</a>
+        <a href="/Admin/Ctdiems"><i class="fa-solid fa-star me-2"></i> Bảng điểm</a>
+
+        <p class="ps-3 mt-4 mb-2 text-uppercase sidebar-heading">Hệ thống</p>
+        <a href="/Admin/Hockies"><i class="fa-solid fa-calendar-check me-2"></i> Học kỳ</a>
+        <a href="/Admin/Phongs"><i class="fa-solid fa-school me-2"></i> Phòng học</a>
+        <a href="/Admin/Taikhoans"><i class="fa-solid fa-user-gear me-2"></i> Tài khoản</a>
+
+        <hr class="mx-3" style="border-color: rgba(255, 255, 255, 0.3);" />
+        <a asp-area="" asp-controller="Account" asp-action="Logout" class="fw-bold" style="color: #ffd2d2 !important;">
+            <i class="fa-solid fa-right-from-bracket me-2 text-danger"></i> Đăng xuất
+        </a>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div>
+                <span class="text-muted">Hệ thống v2.0 /</span>
+                <strong class="text-primary fs-5 ms-1">@ViewData["Title"]</strong>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="me-3 fw-bold text-dark">Xin chào, Admin</span>
+                <i class="fa-solid fa-circle-user fa-2x text-primary"></i>
+            </div>
+        </div>
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

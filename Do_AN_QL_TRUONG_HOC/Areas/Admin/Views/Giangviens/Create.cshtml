@@ -1,0 +1,101 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Giangvien
+
+@{
+    ViewData["Title"] = "Thêm Giảng Viên";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #387c53;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-user-plus me-2"></i> Hồ Sơ Giảng Viên Mới</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <!-- Khu vực báo lỗi nếu tên đăng nhập bị trùng -->
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger fw-bold"></div>
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">1. Thông Tin Công Tác</h6>
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="MaGv" class="control-label fw-bold mb-2">Mã Giảng Viên</label>
+                            <input asp-for="MaGv" class="form-control p-2" required />
+                            <span asp-validation-for="MaGv" class="text-danger fw-bold"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="KhoaId" class="control-label fw-bold mb-2">Đơn Vị Khoa</label>
+                            <select asp-for="KhoaId" class="form-select p-2" asp-items="ViewBag.KhoaId" required>
+                                <option value="">-- Chọn khoa quản lý --</option>
+                            </select>
+                            <span asp-validation-for="KhoaId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">2. Thông Tin Cá Nhân</h6>
+                    <div class="form-group mb-4">
+                        <label asp-for="TenGv" class="control-label fw-bold mb-2">Họ và Tên</label>
+                        <input asp-for="TenGv" class="form-control p-2" placeholder="VD: Nguyễn Văn A" required />
+                        <span asp-validation-for="TenGv" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="NgaySinhGv" class="control-label fw-bold mb-2">Ngày Sinh</label>
+                            <input asp-for="NgaySinhGv" type="date" class="form-control p-2" />
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="GtGv" class="control-label fw-bold mb-2">Giới Tính</label>
+                            <select asp-for="GtGv" class="form-select p-2">
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="EmailGv" class="control-label fw-bold mb-2">Email</label>
+                            <input asp-for="EmailGv" type="email" class="form-control p-2" />
+
+                            <!-- THẺ NÀY DÙNG ĐỂ HIỆN LỖI -->
+                            <span asp-validation-for="EmailGv" class="text-danger fw-bold"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="SdtGv" class="control-label fw-bold mb-2">Số Điện Thoại</label>
+                            <input asp-for="SdtGv" class="form-control p-2" />
+
+                            <span asp-validation-for="SdtGv" class="text-danger fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="DiaChiGv" class="control-label fw-bold mb-2">Địa Chỉ</label>
+                        <input asp-for="DiaChiGv" class="form-control p-2" placeholder="Nhập địa chỉ..." />
+                    </div>
+
+                    <h6 class="text-danger fw-bold mb-3 border-bottom pb-2">3. Thiết Lập Tài Khoản Đăng Nhập</h6>
+                    <div class="alert alert-warning px-3 py-2" role="alert" style="font-size: 14px;">
+                        <i class="fa-solid fa-bell me-1"></i> Mật khẩu đăng nhập sẽ được hệ thống tự động đặt là <strong>123456</strong>.
+                    </div>
+                    <div class="form-group mb-4 w-50">
+                        <label class="control-label fw-bold mb-2">Tên Đăng Nhập <span class="text-danger">*</span></label>
+                        <!-- Biến TenDangNhap này sẽ được Controller đón lấy -->
+                        <input name="TenDangNhap" class="form-control p-2 border-primary" placeholder="Nhập tên tài khoản..." required />
+                    </div>
+                    <div asp-validation-summary="ModelOnly" class="text-danger fw-bold"></div>
+                    <hr class="text-muted mt-5" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn px-4 text-white fw-bold" style="background-color: #387c53;"><i class="fa-solid fa-save"></i> Hoàn Tất & Lưu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

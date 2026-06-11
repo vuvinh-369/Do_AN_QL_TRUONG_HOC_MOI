@@ -1,0 +1,62 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Monhoc
+
+@{
+    ViewData["Title"] = "Thêm Môn Học";
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #387c53;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-plus-square me-2"></i> Thêm Môn Học Mới Vào Hệ Thống</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="KhoaId" class="control-label fw-bold mb-2">Khoa Quản Lý</label>
+                        <select asp-for="KhoaId" class="form-select p-2 border-primary" asp-items="ViewBag.KhoaId" required>
+                            <option value="">-- Chọn khoa quản lý môn học này --</option>
+                        </select>
+                        <span asp-validation-for="KhoaId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="MaMon" class="control-label fw-bold mb-2">Mã Môn Học</label>
+                        <input asp-for="MaMon" class="form-control p-2" placeholder="VD: MH001..." required />
+                        <span asp-validation-for="MaMon" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="TenMon" class="control-label fw-bold mb-2">Tên Môn Học</label>
+                        <input asp-for="TenMon" class="form-control p-2" placeholder="Nhập tên môn học..." required />
+                        <span asp-validation-for="TenMon" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="SoTinhChi" class="control-label fw-bold mb-2">Số Tín Chỉ</label>
+                        <input asp-for="SoTinhChi" class="form-control p-2" placeholder="Nhập số tín chỉ (VD: 3)" type="number" min="1" max="10" required />
+                        <span asp-validation-for="SoTinhChi" class="text-danger"></span>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn px-4 text-white fw-bold" style="background-color: #387c53;"><i class="fa-solid fa-save"></i> Lưu Môn Học</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-light border shadow-sm text-muted" role="alert">
+            <i class="fa-solid fa-circle-info text-info me-2"></i> <strong>Lưu ý:</strong> Đảm bảo <strong>Mã Môn Học</strong> là duy nhất. Môn học cần được gắn vào một Khoa cụ thể để phục vụ việc phân công giảng dạy.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,77 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Giangvien
+
+@{
+    ViewData["Title"] = "Thông tin tài khoản";
+    Layout = "~/Areas/GiangVien/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-user-circle me-2"></i>Thông tin cá nhân</h5>
+        </div>
+      </div>
+        }
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <div class="bg-light p-4 rounded shadow-sm mb-3">
+                        <i class="fa-solid fa-user fa-5x text-secondary"></i>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <table class="table table-hover">
+                        <tr><th>Mã Giảng Viên:</th><td>@Model.MaGv</td></tr>
+                        <tr><th>Họ và Tên:</th><td>@Model.TenGv</td></tr>
+                        <tr><th>Email:</th><td>@Model.EmailGv</td></tr>
+                        <tr><th>Số điện thoại:</th><td>@Model.SdtGv</td></tr>
+                    </table>
+                    <button class="btn btn-warning fw-bold" data-bs-toggle="modal" data-bs-target="#passModal">
+                        <i class="fa-solid fa-key me-2"></i>Đổi mật khẩu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="passModal" tabindex="-1" aria-labelledby="passModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-action="ChangePassword" asp-controller="Account" method="post" class="modal-content">
+            @Html.AntiForgeryToken()
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="passModalLabel">Đổi mật khẩu</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Mật khẩu cũ</label>
+                    <input type="password" name="oldPass" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Mật khẩu mới</label>
+                    <input type="password" name="newPass" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Xác nhận mật khẩu</label>
+                    <input type="password" name="confirmPass" class="form-control" required />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+</div>

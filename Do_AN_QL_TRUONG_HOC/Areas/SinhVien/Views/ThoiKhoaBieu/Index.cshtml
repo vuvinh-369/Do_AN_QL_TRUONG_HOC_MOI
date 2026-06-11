@@ -1,0 +1,249 @@
+﻿@model IEnumerable<Do_AN_QL_TRUONG_HOC.Models.Phancong>
+
+@{
+    ViewData["Title"] = "Thời Khóa Biểu Sinh Viên";
+    Layout = "~/Areas/SinhVien/Views/Shared/_LayoutSinhVien.cshtml";
+    DateOnly startOfWeek = ViewBag.StartOfWeek;
+}
+
+<style>
+    .tkb-bg-blue {
+        background-color: #3b4ca6 !important;
+        color: white !important;
+    }
+
+    .tkb-sidebar {
+        background-color: #3b4ca6 !important;
+        color: white !important;
+        width: 70px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .tkb-radio-group {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        font-weight: bold;
+        color: #495057;
+    }
+
+    /* MẸO CSS ĐỂ DIV CON FULL CHIỀU CAO CỦA TD ROWSPAN */
+    .tkb-cell {
+        position: relative;
+        height: 1px; /* Ép trình duyệt tính lại chiều cao 100% cho div con */
+        padding: 0 !important;
+    }
+
+    /* Giao diện thẻ môn học Sinh viên */
+    .tkb-subject-card {
+        background-color: #edebe1;
+        padding: 12px;
+        height: 100%; /* Kéo dài full ô */
+        min-height: 100%;
+        cursor: pointer;
+        border-left: 4px solid #009688;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .text-hutech-green {
+        color: #2e8b57 !important;
+    }
+
+    .text-hutech-red {
+        color: #d32f2f !important;
+    }
+
+    /* CSS Tooltip */
+    .tkb-tooltip {
+        visibility: hidden;
+        opacity: 0;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: white;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 15px;
+        width: 280px;
+        z-index: 1050;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: opacity 0.2s;
+        text-align: left;
+    }
+
+    .tkb-cell:hover .tkb-tooltip {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .tkb-tooltip p {
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #000;
+    }
+
+    .tkb-tooltip strong {
+        display: inline-block;
+        width: 100px;
+        font-weight: 700;
+    }
+</style>
+
+<div class="card border-0 shadow-sm mt-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+            <div class="tkb-radio-group">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="viewType" id="viewTuan" checked>
+                    <label class="form-check-label text-uppercase" for="viewTuan">Xem TKB Tuần</label>
+                </div>
+            </div>
+
+            <form method="get" id="weekForm" class="d-flex align-items-center">
+                <div class="btn-group shadow-sm">
+                    <button type="button" class="btn tkb-bg-blue"><i class="fa-solid fa-chevron-left"></i></button>
+                    <select name="week" class="form-select border-0 fw-bold" style="width: 280px; box-shadow: none;" onchange="document.getElementById('weekForm').submit();">
+                        @foreach (var item in ViewBag.WeekList)
+                        {
+                            if (item.Selected)
+                            {
+                                <option value="@item.Value" selected>@item.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        }
+                    </select>
+                    <button type="button" class="btn tkb-bg-blue"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle tkb-table mb-0" style="min-width: 1200px; table-layout: fixed;">
+                <thead class="tkb-bg-blue text-center align-middle">
+                    <tr>
+                        <th class="py-3" style="width: 70px;"></th>
+                        <th class="py-3">Thứ 2</th>
+                        <th class="py-3">Thứ 3</th>
+                        <th class="py-3">Thứ 4</th>
+                        <th class="py-3">Thứ 5</th>
+                        <th class="py-3">Thứ 6</th>
+                        <th class="py-3">Thứ 7</th>
+                        <th class="py-3">Chủ nhật</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int tiet = 1; tiet <= 15; tiet++)
+                    {
+                        <tr>
+                            <td class="tkb-sidebar fw-bold py-3">Tiết @tiet</td>
+
+                            @for (int thu = 0; thu < 7; thu++)
+                            {
+                                var currentDay = startOfWeek.AddDays(thu);
+
+                                // Tìm lịch học bắt đầu đúng vào tiết này
+                                var lichHoc = Model.FirstOrDefault(p => p.NgayThangNam == currentDay && GetTietStart(p.Tiet) == tiet);
+
+                                if (lichHoc != null)
+                                {
+                                    int rowSpan = GetRowSpan(lichHoc.Tiet);
+                                    int displayTbd = GetTietStart(lichHoc.Tiet);
+                                    int displayTkt = GetTietEnd(lichHoc.Tiet);
+
+                                    <td class="tkb-cell align-top" rowspan="@rowSpan">
+                                        <div class="tkb-subject-card">
+                                            <div class="fw-bold text-hutech-green mb-3" style="font-size: 13.5px;">@lichHoc.MonHoc?.TenMon - @lichHoc.MonHoc?.MaMon</div>
+
+                                            <div class="d-flex justify-content-between small text-hutech-green mb-1 fw-bold">
+                                                <span>Nhóm: @lichHoc.Lop?.TenLop</span>
+                                                <span>Phòng: @lichHoc.Phong?.MaPhong</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between small align-items-center">
+                                                <span class="text-hutech-green fw-bold">Tiết: @lichHoc.Tiet</span>
+                                                <span class="text-hutech-red fw-bold text-end">
+                                                    @(lichHoc.HocKy != null ? $"{lichHoc.HocKy.TenHk}" : "Chưa rõ") <br>
+                                                    <span style="font-size: 11px;">@(lichHoc.HocKy != null ? $"({lichHoc.HocKy.NamHoc})" : "")</span>
+                                                </span>
+                                            </div>
+
+                                            <div class="tkb-tooltip">
+                                                <p><strong>Tên học phần:</strong> @lichHoc.MonHoc?.TenMon</p>
+                                                <p><strong>Mã học phần:</strong> @lichHoc.MonHoc?.MaMon</p>
+                                                <p><strong>Giảng viên:</strong> @lichHoc.GiangVien?.TenGv</p>
+                                                <p><strong>Phòng học:</strong> @lichHoc.Phong?.MaPhong - @lichHoc.Phong?.TenPhong</p>
+                                                <p><strong>Tiết bắt đầu:</strong> @displayTbd</p>
+                                                <p><strong>Tiết kết thúc:</strong> @displayTkt</p>
+                                                <p><strong>Số tiết:</strong> @rowSpan</p>
+                                                <p><strong>Học kỳ:</strong> @(lichHoc.HocKy != null ? $"{lichHoc.HocKy.TenHk} ({lichHoc.HocKy.NamHoc})" : "Chưa cập nhật")</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                }
+                                else if (!IsInsideTiet(tiet, Model.Where(p => p.NgayThangNam == currentDay)))
+                                {
+                                    <td></td>
+                                }
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@functions {
+    int GetTietStart(string tietStr)
+    {
+        if (string.IsNullOrEmpty(tietStr)) return 0;
+        try { return int.Parse(tietStr.Split('-')[0]); } catch { return 0; }
+    }
+
+    int GetTietEnd(string tietStr)
+    {
+        if (string.IsNullOrEmpty(tietStr)) return 0;
+        try
+        {
+            var parts = tietStr.Split('-');
+            return parts.Length > 1 ? int.Parse(parts[1]) : int.Parse(parts[0]);
+        }
+        catch { return 0; }
+    }
+
+    int GetRowSpan(string tietStr)
+    {
+        if (string.IsNullOrEmpty(tietStr)) return 1;
+        try
+        {
+            var parts = tietStr.Split('-');
+            int start = int.Parse(parts[0]);
+            int end = parts.Length > 1 ? int.Parse(parts[1]) : start;
+            return (end - start) + 1;
+        }
+        catch { return 1; }
+    }
+
+    bool IsInsideTiet(int r, IEnumerable<Do_AN_QL_TRUONG_HOC.Models.Phancong> list)
+    {
+        foreach (var item in list)
+        {
+            if (string.IsNullOrEmpty(item.Tiet)) continue;
+            try
+            {
+                var parts = item.Tiet.Split('-');
+                int start = int.Parse(parts[0]);
+                int end = parts.Length > 1 ? int.Parse(parts[1]) : start;
+                if (r > start && r <= end) return true;
+            }
+            catch { }
+        }
+        return false;
+    }
+}

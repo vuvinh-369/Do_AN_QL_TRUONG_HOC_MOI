@@ -1,0 +1,34 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Lophoc
+
+@{
+    ViewData["Title"] = "Xóa Lớp Học";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-danger fw-bold"><i class="fa-solid fa-trash-can"></i> Xóa Lớp Học</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="alert alert-danger shadow-sm col-md-7" role="alert">
+    <h4 class="alert-heading"><i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo!</h4>
+    <p>Bạn có chắc chắn muốn xóa lớp <strong>@Model.TenLop</strong> không? Hành động này sẽ không thể hoàn tác.</p>
+    <hr>
+
+    <dl class="row mb-0 mt-3">
+        <dt class="col-sm-4">Mã Lớp Học:</dt>
+        <dd class="col-sm-8 fw-bold">@Model.MaLop</dd>
+
+        <dt class="col-sm-4">Tên Lớp Học:</dt>
+        <dd class="col-sm-8">@Model.TenLop</dd>
+
+        <dt class="col-sm-4">Khoa Quản Lý:</dt>
+        <dd class="col-sm-8">@Model.Khoa?.MaKhoa - @Model.Khoa?.TenKhoa</dd>
+    </dl>
+</div>
+
+<div class="col-md-7 mt-3">
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger px-4 fw-bold"><i class="fa-solid fa-trash"></i> Xác nhận Xóa</button>
+    </form>
+</div>

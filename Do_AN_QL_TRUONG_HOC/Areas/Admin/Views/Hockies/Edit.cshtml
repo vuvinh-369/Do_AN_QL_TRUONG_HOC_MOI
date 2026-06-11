@@ -1,0 +1,68 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Hocky
+
+@{
+    ViewData["Title"] = "Cập Nhật Học Kỳ";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #0d6efd;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> Điều Chỉnh Thông Tin Học Kỳ</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger fw-bold shadow-sm" role="alert"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row">
+                        <div class="form-group col-md-4 mb-4">
+                            <label asp-for="MaHk" class="control-label fw-bold mb-2">Mã Học Kỳ</label>
+                            <input asp-for="MaHk" class="form-control p-2" required />
+                            <span asp-validation-for="MaHk" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-4 mb-4">
+                            <label asp-for="TenHk" class="control-label fw-bold mb-2">Tên Học Kỳ</label>
+                            <input asp-for="TenHk" class="form-control p-2" required />
+                            <span asp-validation-for="TenHk" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-4 mb-4">
+                            <label asp-for="NamHoc" class="control-label fw-bold mb-2">Năm Học</label>
+                            <input asp-for="NamHoc" class="form-control p-2" required />
+                            <span asp-validation-for="NamHoc" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row border p-3 rounded bg-light mb-4 mx-0">
+                        <h6 class="text-primary fw-bold mb-3 border-bottom pb-2"><i class="fa-regular fa-clock"></i> Khung Thời Gian</h6>
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="NgayBatDau" class="control-label fw-bold mb-2">Ngày Bắt Đầu</label>
+                            <input asp-for="NgayBatDau" type="date" class="form-control p-2" required />
+                            <span asp-validation-for="NgayBatDau" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="NgayKetThuc" class="control-label fw-bold mb-2">Ngày Kết Thúc</label>
+                            <input asp-for="NgayKetThuc" type="date" class="form-control p-2" required />
+                            <span asp-validation-for="NgayKetThuc" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-check"></i> Lưu Cập Nhật</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

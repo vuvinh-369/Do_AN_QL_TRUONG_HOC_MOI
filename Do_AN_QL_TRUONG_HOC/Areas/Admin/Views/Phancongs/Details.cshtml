@@ -1,0 +1,57 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Phancong
+
+@{
+    ViewData["Title"] = "Chi tiết lịch dạy";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-info fw-bold"><i class="fa-solid fa-circle-info"></i> Chi Tiết Lịch Trình Điều Phối</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Quay lại thời khóa biểu</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light w-35 p-3"><i class="fa-solid fa-user-tie text-muted me-2"></i> Giảng Viên Phụ Trách</th>
+                            <td class="fw-bold text-primary p-3 fs-5">@Model.GiangVien?.TenGv</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-book text-muted me-2"></i> Học Phần Môn Học</th>
+                            <td class="p-3 fw-bold text-dark">@Model.MonHoc?.TenMon <span class="text-muted font-monospace small">(@Model.MonHoc?.MaMon)</span></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-users text-muted me-2"></i> Lớp Tiếp Nhận</th>
+                            <td class="p-3"><span class="badge bg-success p-2">@Model.Lop?.TenLop</span></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-calendar text-muted me-2"></i> Thời Gian Diễn Ra</th>
+                            <td class="p-3 fw-bold">@Model.Thu, Ngày @(Model.NgayThangNam?.ToString("dd/MM/yyyy"))</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-regular fa-clock text-muted me-2"></i> Ca & Tiết Phân Phối</th>
+                            <td class="p-3"><span class="badge bg-secondary p-2">Ca @Model.Ca (Tiết @Model.Tiet)</span></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3"><i class="fa-solid fa-location-dot text-muted me-2"></i> Địa Điểm Học</th>
+                            <td class="p-3 fw-bold text-success">@Model.Phong?.MaPhong <span class="text-muted font-normal small">(@Model.Phong?.LoaiPhong)</span></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light p-3 text-danger"><i class="fa-solid fa-qrcode text-danger me-2"></i> Phiên Điểm Danh Tự Động</th>
+                            <td class="p-3 font-monospace fw-bold text-danger">
+                                @(Model.DiemDanh != null ? Model.DiemDanh.MaDd : "N/A")
+                                <span class="ms-2 badge bg-light text-muted border font-sans">@(Model.DiemDanh?.TrangThai)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white border-0 text-end p-3">
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-calendar-days"></i> Thay đổi lịch trình này</a>
+            </div>
+        </div>
+    </div>
+</div>

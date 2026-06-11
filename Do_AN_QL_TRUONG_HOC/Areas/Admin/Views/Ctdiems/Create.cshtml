@@ -1,0 +1,101 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Ctdiem
+
+@{
+    ViewData["Title"] = "Nhập Điểm Mới";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #387c53;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-marker me-2"></i> Nhập Điểm Thành Phần Cho Sinh Viên</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger fw-bold"></div>
+
+                    <div class="form-group mb-4">
+                        <label class="control-label fw-bold mb-2">Lựa chọn Sinh Viên</label>
+                        <select asp-for="SinhVienId" id="SelectSinhVien" class="form-select p-2 border-primary" asp-items="ViewBag.SinhVienId" required>
+                            <option value="">-- Tìm kiếm sinh viên cần nhập điểm --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="control-label fw-bold mb-2">Học Phần Môn Học (Theo lớp học của SV)</label>
+                        <select asp-for="MonHocId" id="SelectMonHoc" class="form-select p-2" disabled required>
+                            <option value="">-- Vui lòng chọn sinh viên trước --</option>
+                        </select>
+                    </div>
+
+                    <div class="row border p-3 rounded bg-light mb-4 mx-0">
+                        <h6 class="text-primary fw-bold mb-3 border-bottom pb-2"><i class="fa-solid fa-calculator"></i> Cơ Cấu Điểm Thành Phần</h6>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="DiemQuaTrinh" class="control-label fw-bold mb-2">Điểm Quá Trình (Hệ số 0.3)</label>
+                            <input asp-for="DiemQuaTrinh" class="form-control p-2" type="number" step="0.01" min="0" max="10" placeholder="Nhập điểm số (0 - 10)..." required />
+                            <span asp-validation-for="DiemQuaTrinh" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="DiemCuoiKy" class="control-label fw-bold mb-2">Điểm Cuối Kỳ (Hệ số 0.7)</label>
+                            <input asp-for="DiemCuoiKy" class="form-control p-2" type="number" step="0.01" min="0" max="10" placeholder="Nhập điểm thi (0 - 10)..." required />
+                            <span asp-validation-for="DiemCuoiKy" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Hủy lệnh</a>
+                        <button type="submit" class="btn px-4 text-white fw-bold" style="background-color: #387c53;"><i class="fa-solid fa-save"></i> Ghi Vào Sổ Điểm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Bắt sự kiện mỗi khi thay đổi ô chọn sinh viên
+            $('#SelectSinhVien').change(function () {
+                var idSinhVien = $(this).val();
+                var $dropdownMonHoc = $('#SelectMonHoc');
+
+                // Nếu admin xóa lựa chọn sinh viên (đưa về trống)
+                if (!idSinhVien) {
+                    $dropdownMonHoc.html('<option value="">-- Vui lòng chọn sinh viên trước --</option>');
+                    $dropdownMonHoc.attr('disabled', true);
+                    return;
+                }
+
+                // Hiển thị trạng thái đang tải dữ liệu ngầm
+                $dropdownMonHoc.html('<option value="">Đang truy vấn danh sách môn học của SV...</option>');
+                $dropdownMonHoc.attr('disabled', true);
+
+                // Thực hiện gọi API AJAX dạng GET xuống Controller
+                $.getJSON('/Admin/Ctdiems/GetMonHocsBySinhVien', { sinhVienId: idSinhVien }, function (response) {
+                    $dropdownMonHoc.html('<option value="">-- Chọn môn học đang học --</option>');
+
+                    if (response && response.length > 0) {
+                        // Vòng lặp duyệt qua danh sách môn học nhận về từ Database
+                        $.each(response, function (index, item) {
+                            $dropdownMonHoc.append('<option value="' + item.id + '">' + item.maMon + ' - ' + item.tenMon + '</option>');
+                        });
+                        // Mở khóa Dropdown môn học cho người dùng chọn
+                        $dropdownMonHoc.attr('disabled', false);
+                    } else {
+                        // Trường hợp lớp của sinh viên này chưa được phân công môn nào ở bảng PHANCONG
+                        $dropdownMonHoc.html('<option value="">Lớp của SV này chưa được phân công học phần nào!</option>');
+                    }
+                });
+            });
+        });
+    </script>
+}

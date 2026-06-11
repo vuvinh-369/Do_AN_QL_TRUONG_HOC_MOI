@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EduManager Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; }
+        .sidebar { height: 100vh; width: 250px; position: fixed; top: 0; left: 0; background-color: #1e2125; color: white; padding-top: 20px; }
+        .sidebar a { padding: 15px 25px; text-decoration: none; font-size: 16px; color: #a1a5b7; display: block; transition: 0.3s; }
+        .sidebar a:hover, .sidebar a.active { color: white; background-color: #3b5998; border-radius: 5px; margin: 0 10px; }
+        .sidebar .brand { font-size: 24px; font-weight: bold; color: white; text-align: center; margin-bottom: 30px; letter-spacing: 1px; }
+        .main-content { margin-left: 250px; padding: 20px; }
+        .topbar { background-color: white; padding: 15px 20px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .card-stat { border-radius: 10px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .card-stat:hover { transform: translateY(-5px); }
+        .table-custom th { background-color: #f1f3f5; color: #495057; font-weight: 600; }
+        .btn-custom-add { background-color: #28a745; color: white; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-v" style="color: #6a82fb;"></i> EDUMANAGER
+            <p style="font-size: 12px; color: gray; font-weight: normal; margin-top: 5px;">Hệ thống Quản lý Trường học</p>
+        </div>
+        <a href="/Admin/Home" class="active"><i class="fa-solid fa-gauge me-2"></i> Bảng điều khiển</a>
+
+        <p class="ps-3 mt-4 mb-2 text-uppercase" style="font-size: 12px; color: #6c757d; font-weight: bold;">Quản lý đào tạo</p>
+        <a href="/Admin/Khoa"><i class="fa-solid fa-building-columns me-2"></i> Khoa đào tạo</a>
+        <a href="/Admin/LopHoc"><i class="fa-solid fa-users-rectangle me-2"></i> Lớp học</a>
+        <a href="/Admin/MonHoc"><i class="fa-solid fa-book me-2"></i> Môn học</a>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div><span class="text-muted">Hệ thống v2.0 /</span> <strong>@ViewData["Title"]</strong></div>
+            <div class="d-flex align-items-center">
+                <span class="me-3 fw-bold">AD</span>
+                <i class="fa-solid fa-circle-user fa-2x text-primary"></i>
+            </div>
+        </div>
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

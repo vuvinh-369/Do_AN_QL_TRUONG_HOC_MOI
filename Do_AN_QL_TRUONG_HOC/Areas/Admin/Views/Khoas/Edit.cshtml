@@ -1,0 +1,42 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Khoa
+
+@{
+    ViewData["Title"] = "Sửa Thông Tin Khoa";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-primary fw-bold"><i class="fa-solid fa-pen-to-square"></i> Cập Nhật Khoa</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách</a>
+</div>
+
+<div class="card border-0 shadow-sm col-md-6">
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="MaKhoa" class="control-label fw-bold">Mã Khoa</label>
+                <input asp-for="MaKhoa" class="form-control" />
+                <span asp-validation-for="MaKhoa" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="TenKhoa" class="control-label fw-bold">Tên Khoa Đào Tạo</label>
+                <input asp-for="TenKhoa" class="form-control" />
+                <span asp-validation-for="TenKhoa" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success px-4"><i class="fa-solid fa-check"></i> Lưu Cập Nhật</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

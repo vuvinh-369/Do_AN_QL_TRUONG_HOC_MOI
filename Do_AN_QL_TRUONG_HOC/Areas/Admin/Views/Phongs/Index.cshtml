@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Do_AN_QL_TRUONG_HOC.Models.Phong>
+
+@{
+    ViewData["Title"] = "Quản Lý Phòng Học";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-primary fw-bold"><i class="fa-solid fa-school"></i> Danh Mục Phòng Học</h2>
+    <a asp-action="Create" class="btn btn-success fw-bold"><i class="fa-solid fa-plus"></i> Thêm Phòng Mới</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white pb-0 border-0">
+        <p class="text-primary fw-bold mb-2">Cơ sở vật chất và trạng thái các phòng ban chức năng thực tế</p>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover table-custom mb-0 text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th class="py-3">Mã Phòng</th>
+                    <th class="py-3 text-start ps-4">Tên Phòng</th>
+                    <th class="py-3">Loại Phòng</th>
+                    <th class="py-3">Trạng Thái</th>
+                    <th class="py-3">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // Đổi màu Badge linh hoạt theo chuỗi văn bản lưu trong DB
+                    string badgeClass = "bg-success";
+                    if (item.TrangThai == "Đang học") badgeClass = "bg-primary";
+                    else if (item.TrangThai == "Đang làm việc") badgeClass = "bg-info text-white";
+                    else if (item.TrangThai == "Đang sửa chữa") badgeClass = "bg-warning text-dark";
+
+                    <tr>
+                        <td class="fw-bold text-secondary">@item.MaPhong</td>
+                        <td class="text-start ps-4 fw-bold text-dark">
+                            <i class="fa-solid fa-door-open text-muted me-2"></i> @item.TenPhong
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border p-2">@item.LoaiPhong</span>
+                        </td>
+                        <td>
+                            <span class="badge @badgeClass px-3 py-2 rounded-pill">@(item.TrangThai ?? "Trống")</span>
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="fa-regular fa-pen-to-square"></i> Sửa</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info"><i class="fa-solid fa-circle-info"></i> Xem</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="fa-regular fa-trash-can"></i> Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

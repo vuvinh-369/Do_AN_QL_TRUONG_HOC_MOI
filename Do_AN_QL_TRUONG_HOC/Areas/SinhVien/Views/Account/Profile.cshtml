@@ -1,0 +1,104 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Sinhvien
+
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+    Layout = "~/Areas/SinhVien/Views/Shared/_LayoutSinhVien.cshtml";
+}
+
+<div class="container-fluid px-0 mt-3">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-id-card me-2"></i>Hồ Sơ Sinh Viên</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-3 text-center mb-4">
+                    <div class="bg-light p-4 rounded-circle shadow-sm mb-3 d-inline-flex align-items-center justify-content-center" style="width: 150px; height: 150px;">
+                        <i class="fa-solid fa-user-graduate fa-5x text-secondary"></i>
+                    </div>
+                    <h5 class="fw-bold text-primary mb-1">@Model.TenSv</h5>
+                    <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm">Sinh viên Đang học</span>
+                </div>
+
+                <div class="col-md-9">
+                    <h6 class="fw-bold border-bottom pb-2 mb-3 text-uppercase text-muted">Thông tin liên hệ & Học tập</h6>
+                    <table class="table table-hover align-middle">
+                        <tbody>
+                            <tr>
+                                <th style="width: 30%;"><i class="fa-solid fa-fingerprint me-2 text-muted"></i> Mã Sinh Viên:</th>
+                                <td class="fw-bold">@Model.MaSv</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fa-solid fa-signature me-2 text-muted"></i> Họ và Tên:</th>
+                                <td class="fw-bold text-primary">@Model.TenSv</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fa-solid fa-users-class me-2 text-muted"></i> Lớp Học:</th>
+                                <td>@(Model.Lop?.TenLop ?? "Chưa cập nhật")</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fa-solid fa-envelope me-2 text-muted"></i> Email:</th>
+                                <td>@(string.IsNullOrEmpty(Model.EmailSv) ? "Chưa cập nhật" : Model.EmailSv)</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fa-solid fa-phone me-2 text-muted"></i> Số điện thoại:</th>
+                                <td>@(string.IsNullOrEmpty(Model.SdtSv) ? "Chưa cập nhật" : Model.SdtSv)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-4">
+                        <button class="btn btn-warning fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#passModal">
+                            <i class="fa-solid fa-key me-2"></i>Đổi mật khẩu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="passModal" tabindex="-1" aria-labelledby="passModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-action="ChangePassword" asp-controller="Account" method="post" class="modal-content border-0 shadow">
+            @Html.AntiForgeryToken()
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold text-dark" id="passModalLabel"><i class="fa-solid fa-lock me-2 text-warning"></i>Đổi mật khẩu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 pt-2">
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-muted small">Mật khẩu hiện tại <span class="text-danger">*</span></label>
+                    <input type="password" name="oldPass" class="form-control" required placeholder="Nhập mật khẩu đang sử dụng" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-muted small">Mật khẩu mới <span class="text-danger">*</span></label>
+                    <input type="password" name="newPass" class="form-control" required placeholder="Mật khẩu phải có ít nhất 6 ký tự" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-muted small">Xác nhận mật khẩu mới <span class="text-danger">*</span></label>
+                    <input type="password" name="confirmPass" class="form-control" required placeholder="Nhập lại mật khẩu mới" />
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="submit" class="btn btn-primary fw-bold">Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+</div>

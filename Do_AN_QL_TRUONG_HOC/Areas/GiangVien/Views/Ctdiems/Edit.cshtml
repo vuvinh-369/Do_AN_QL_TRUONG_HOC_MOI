@@ -1,0 +1,48 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Ctdiem
+
+@{
+    ViewData["Title"] = "Chỉnh sửa điểm";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold">
+                <i class="fa-solid fa-pen-to-square me-2"></i> Chỉnh sửa điểm sinh viên
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="SinhVienId" />
+                    <input type="hidden" asp-for="MonHocId" />
+
+                    <div class="mb-3">
+                        <label class="fw-bold text-secondary">Sinh viên:</label>
+                        <input type="text" class="form-control" value="@Model.SinhVien.TenSv" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold text-secondary">Môn học:</label>
+                        <input type="text" class="form-control" value="@Model.MonHoc.TenMon" readonly />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DiemQuaTrinh" class="fw-bold">Điểm Quá Trình</label>
+                            <input asp-for="DiemQuaTrinh" class="form-control" type="number" min="0" max="10" step="0.1" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DiemCuoiKy" class="fw-bold">Điểm Cuối Kỳ</label>
+                            <input asp-for="DiemCuoiKy" class="form-control" type="number" min="0" max="10" step="0.1" required />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+                        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

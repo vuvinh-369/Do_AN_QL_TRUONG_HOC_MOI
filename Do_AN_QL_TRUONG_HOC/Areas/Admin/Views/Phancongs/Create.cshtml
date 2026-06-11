@@ -1,0 +1,124 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Phancong
+@{
+    ViewData["Title"] = "Xếp lịch dạy";
+}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-9">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #1e293b;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-calendar-plus me-2"></i> Thiết Lập Lịch Trình Giảng Dạy</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger fw-bold"></div>
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">1. Định Vị Thời Gian & Địa Điểm</h6>
+                    <div class="row">
+                        <div class="col-md-4 form-group mb-3">
+                            <label class="fw-bold mb-2">Ngày Tháng Năm</label>
+                            <input asp-for="NgayThangNam" type="date" id="TxtNgay" class="form-control p-2" required />
+                        </div>
+                        <div class="col-md-4 form-group mb-3">
+                            <label class="fw-bold mb-2">Thứ Trong Tuần</label>
+                            <select asp-for="Thu" id="DdlThu" class="form-select p-2" required>
+                                <option value="Thứ Hai">Thứ Hai</option>
+                                <option value="Thứ Ba">Thứ Ba</option>
+                                <option value="Thứ Tư">Thứ Tư</option>
+                                <option value="Thứ Năm">Thứ Năm</option>
+                                <option value="Thứ Sáu">Thứ Sáu</option>
+                                <option value="Thứ Bảy">Thứ Bảy</option>
+                                <option value="Chủ Nhật">Chủ Nhật</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 form-group mb-3">
+                            <label class="fw-bold mb-2">Học Kỳ Quản Lý</label>
+                            <select asp-for="HocKyId" class="form-select p-2" asp-items="ViewBag.HocKyId" required></select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8 form-group mb-4">
+                            <label asp-for="Tiet" class="fw-bold mb-2 text-primary">Nhập Khoảng Tiết Học (VD: 1-6, 2-6, 7-12)</label>
+                            <input asp-for="Tiet" type="text" class="form-control border-primary p-2 shadow-sm fw-bold" placeholder="Ví dụ: 1-3 hoặc 2-6" required pattern="^\d+-\d+$" title="Vui lòng nhập định dạng 'Số-Số' (Ví dụ: 2-6)" />
+                            <span asp-validation-for="Tiet" class="text-danger"></span>
+                            <small class="text-muted fst-italic">Hệ thống sẽ tự gộp tiết nếu môn học, phòng và lớp trùng khớp.</small>
+                            <input type="hidden" asp-for="Ca" value="0" />
+                        </div>
+
+                        <div class="col-md-4 form-group mb-4">
+                            <label class="fw-bold mb-2">Phòng Học</label>
+                            <select asp-for="PhongId" class="form-select p-2 border-success text-success fw-bold" asp-items="ViewBag.PhongId" required>
+                                <option value="">-- Chọn phòng học trống --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">2. Phân Nhiệm Nhân Sự & Học Phần</h6>
+                    <div class="form-group mb-4">
+                        <label class="fw-bold mb-2">Giảng Viên Đứng Lớp</label>
+                        <select asp-for="GiangVienId" id="SelectGiangVien" class="form-select p-2 border-primary fw-bold" asp-items="ViewBag.GiangVienId" required>
+                            <option value="">-- Lựa chọn cán bộ giảng viên --</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label class="fw-bold mb-2">Học Phần Môn Học</label>
+                            <select asp-for="MonHocId" id="SelectMonHoc" class="form-select p-2" disabled required>
+                                <option value="">-- Vui lòng chọn giảng viên trước --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label class="fw-bold mb-2">Lớp Học Tiếp Nhận</label>
+                            <select asp-for="LopId" id="SelectLop" class="form-select p-2" disabled required>
+                                <option value="">-- Vui lòng chọn giảng viên trước --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Hủy lịch</a>
+                        <button type="submit" class="btn px-4 text-white fw-bold" style="background-color: #1e293b;"><i class="fa-solid fa-save"></i> Tiến Hành Phân Công</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#TxtNgay').change(function () {
+                var dateVal = new Date($(this).val());
+                if (!isNaN(dateVal.getTime())) {
+                    var daysArr = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+                    $('#DdlThu').val(daysArr[dateVal.getDay()]);
+                }
+            });
+
+            $('#SelectGiangVien').change(function () {
+                var gvId = $(this).val();
+                if (!gvId) {
+                    $('#SelectMonHoc, #SelectLop').html('<option value="">-- Vui lòng chọn giảng viên trước --</option>').attr('disabled', true);
+                    return;
+                }
+                $.getJSON('/Admin/Phancongs/GetFiltersByGiangVien', { giangVienId: gvId }, function (res) {
+                    var $dropMon = $('#SelectMonHoc').html('<option value="">-- Chọn môn giảng dạy --</option>');
+                    if(res.monHocs.length > 0) $.each(res.monHocs, function (i, item) { $dropMon.append('<option value="' + item.id + '">' + item.ten + '</option>'); });
+                    $dropMon.attr('disabled', false);
+
+                    var $dropLop = $('#SelectLop').html('<option value="">-- Chọn lớp tiếp nhận --</option>');
+                    if(res.lopHocs.length > 0) $.each(res.lopHocs, function (i, item) { $dropLop.append('<option value="' + item.id + '">' + item.ten + '</option>'); });
+                    $dropLop.attr('disabled', false);
+                });
+            });
+        });
+    </script>
+}

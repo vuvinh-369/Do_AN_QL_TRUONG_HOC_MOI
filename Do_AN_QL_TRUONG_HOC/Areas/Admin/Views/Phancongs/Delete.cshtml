@@ -1,0 +1,38 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Phancong
+
+@{
+    ViewData["Title"] = "Hủy lịch dạy";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-danger fw-bold"><i class="fa-solid fa-calendar-xmark"></i> Hủy Phân Công Lịch Dạy</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="alert alert-danger shadow-sm col-md-8" role="alert">
+    <h4 class="alert-heading fw-bold"><i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo hệ thống!</h4>
+    <p>Bạn có chắc chắn muốn xóa bỏ buổi phân công giảng dạy này không?</p>
+    <p class="mb-0 text-dark fw-bold"><i class="fa-solid fa-circle-info"></i> Hệ thống sẽ tự động xóa kèm Phiên điểm danh liên kết ngầm để giải phóng bộ nhớ dữ liệu.</p>
+    <hr>
+
+    <div class="row mt-3 bg-white p-3 rounded mx-1 text-dark">
+        <div class="col-sm-4 fw-bold">Giảng Viên phụ trách:</div>
+        <div class="col-sm-8 text-primary fw-bold">@Model.GiangVien?.TenGv</div>
+
+        <div class="col-sm-4 fw-bold mt-2">Học phần môn học:</div>
+        <div class="col-sm-8 mt-2">@Model.MonHoc?.TenMon</div>
+
+        <div class="col-sm-4 fw-bold mt-2">Lớp tiếp nhận:</div>
+        <div class="col-sm-8 mt-2">@Model.Lop?.TenLop</div>
+
+        <div class="col-sm-4 fw-bold mt-2">Thời gian dạy:</div>
+        <div class="col-sm-8 mt-2 text-danger fw-bold">@Model.Thu, Ngày @(Model.NgayThangNam?.ToString("dd/MM/yyyy")) (Ca @Model.Ca)</div>
+    </div>
+</div>
+
+<div class="col-md-8 mt-3">
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger px-4 fw-bold"><i class="fa-solid fa-calendar-xmark"></i> Xác Nhận Hủy Phân Công</button>
+    </form>
+</div>

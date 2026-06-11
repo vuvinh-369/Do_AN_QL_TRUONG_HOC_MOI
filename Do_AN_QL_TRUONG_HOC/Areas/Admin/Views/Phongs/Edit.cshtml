@@ -1,0 +1,66 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Phong
+
+@{
+    ViewData["Title"] = "Cập Nhật Phòng Học";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #0d6efd;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> Cập Nhật Phòng Ban</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-group mb-4">
+                        <label asp-for="MaPhong" class="control-label fw-bold mb-2">Mã Phòng</label>
+                        <input asp-for="MaPhong" class="form-control p-2" required />
+                        <span asp-validation-for="MaPhong" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="TenPhong" class="control-label fw-bold mb-2">Tên Phòng</label>
+                        <input asp-for="TenPhong" class="form-control p-2" required />
+                        <span asp-validation-for="TenPhong" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="LoaiPhong" class="control-label fw-bold mb-2">Loại Phòng Chức Năng</label>
+                        <select asp-for="LoaiPhong" class="form-select p-2" required>
+                            <option value="Lý thuyết">Phòng học lý thuyết</option>
+                            <option value="Thực hành">Phòng máy thực hành</option>
+                            <option value="Phòng họp">Phòng họp / Hội trường</option>
+                            <option value="Phòng hành chính">Phòng hành chính</option>
+                            <option value="Phòng đào tạo">Phòng đào tạo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="TrangThai" class="control-label fw-bold mb-2">Trạng Thái Phòng Hiện Tại</label>
+                        <select asp-for="TrangThai" class="form-select p-2 border-primary fw-bold" required>
+                            <option value="Trống">Trống (Sẵn sàng dùng)</option>
+                            <option value="Đang học">Đang học</option>
+                            <option value="Đang làm việc">Đang làm việc</option>
+                            <option value="Đang sửa chữa">Đang sửa chữa</option>
+                        </select>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-check"></i> Lưu Thay Đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

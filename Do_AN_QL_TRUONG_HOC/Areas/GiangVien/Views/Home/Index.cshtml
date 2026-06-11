@@ -1,0 +1,103 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Giangvien
+
+@{
+    ViewData["Title"] = "Bản điều khiển";
+    Layout = "~/Areas/GiangVien/Views/Shared/_LayoutGiangVien.cshtml";
+}
+
+<div class="container-fluid px-0 mt-3">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm bg-primary text-white">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <i class="fa-solid fa-chalkboard-user fa-4x me-4 opacity-75"></i>
+                    <div>
+                        <h3 class="fw-bold mb-1">@Model.TenGv</h3>
+                        <p class="mb-0 fs-5">Mã GV: <strong>@Model.MaGv</strong> | Khoa: <strong>@(Model.Khoa?.TenKhoa ?? "Chưa cập nhật")</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-bell me-2"></i> Thông báo từ hệ thống</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (ViewBag.ThongBao != null && ((List<Do_AN_QL_TRUONG_HOC.Models.Thongbao>)ViewBag.ThongBao).Any())
+                    {
+                        foreach (var item in (List<Do_AN_QL_TRUONG_HOC.Models.Thongbao>)ViewBag.ThongBao)
+                        {
+                            <div class="list-group-item p-3">
+                                <h6 class="fw-bold mb-1">@item.TieuDeTb</h6>
+                                <p class="mb-1 text-muted small">@item.NoiDungTb</p>
+                                <small class="text-secondary"><i class="fa-regular fa-clock me-1"></i> @item.ThoiGianGuiTb?.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="p-3 text-muted text-center">Không có thông báo nào.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-calendar-days fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold">Lịch giảng dạy</h5>
+                    <p class="text-muted">Xem chi tiết thời khóa biểu và các lớp học phần được phân công.</p>
+                    <a asp-controller="Phancongs" asp-action="LichDayCuaToi" class="btn btn-outline-primary w-100 fw-bold">Xem Lịch Dạy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-pen-to-square fa-2x text-success"></i>
+                    </div>
+                    <h5 class="fw-bold">Nhập điểm sinh viên</h5>
+                    <p class="text-muted">Cập nhật điểm quá trình và điểm thi cuối kỳ cho các lớp phụ trách.</p>
+                    <a asp-controller="Ctdiems" asp-action="Index" class="btn btn-outline-success w-100 fw-bold">Quản Lý Điểm</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-id-card fa-2x text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold">Hồ sơ cá nhân</h5>
+                    <p class="text-muted">Xem thông tin liên hệ, chi tiết tài khoản và thay đổi mật khẩu.</p>
+                    <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-warning text-dark w-100 fw-bold">Quản Lý Tài Khoản</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Đảm bảo các thành phần bootstrap hoạt động
+        document.addEventListener("DOMContentLoaded", function () {
+            // Kích hoạt tất cả tooltip nếu bạn thêm sau này
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+}

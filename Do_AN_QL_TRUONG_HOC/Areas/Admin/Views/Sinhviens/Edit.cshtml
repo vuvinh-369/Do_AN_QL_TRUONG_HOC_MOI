@@ -1,0 +1,93 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Sinhvien
+
+@{
+    ViewData["Title"] = "Cập Nhật Sinh Viên";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #0d6efd;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> Cập Nhật Hồ Sơ Sinh Viên</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="TaiKhoanId" />
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">1. Thông Tin Học Tập</h6>
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="MaSv" class="control-label fw-bold mb-2">Mã Sinh Viên</label>
+                            <input asp-for="MaSv" class="form-control p-2" required />
+                            <span asp-validation-for="MaSv" class="text-danger fw-bold"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="LopId" class="control-label fw-bold mb-2">Trực thuộc Lớp</label>
+                            <select asp-for="LopId" class="form-select p-2" asp-items="ViewBag.LopId" required></select>
+                            <span asp-validation-for="LopId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">2. Thông Tin Cá Nhân</h6>
+                    <div class="form-group mb-4">
+                        <label asp-for="TenSv" class="control-label fw-bold mb-2">Họ và Tên</label>
+                        <input asp-for="TenSv" class="form-control p-2" required />
+                        <span asp-validation-for="TenSv" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="NgaySinhSv" class="control-label fw-bold mb-2">Ngày Sinh</label>
+                            <input asp-for="NgaySinhSv" type="date" class="form-control p-2" />
+                            <span asp-validation-for="NgaySinhSv" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="GtSv" class="control-label fw-bold mb-2">Giới Tính</label>
+                            <select asp-for="GtSv" class="form-select p-2">
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="EmailSv" class="control-label fw-bold mb-2">Email</label>
+                            <input asp-for="EmailSv" type="email" class="form-control p-2" />
+
+                            <!-- THẺ NÀY DÙNG ĐỂ HIỆN LỖI -->
+                            <span asp-validation-for="EmailSv" class="text-danger fw-bold"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="SdtSv" class="control-label fw-bold mb-2">Số Điện Thoại</label>
+                            <input asp-for="SdtSv" class="form-control p-2" />
+
+                            <span asp-validation-for="SdtSv" class="text-danger fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="DiaChiSv" class="control-label fw-bold mb-2">Địa Chỉ</label>
+                        <input asp-for="DiaChiSv" class="form-control p-2" />
+                        <span asp-validation-for="DiaChiSv" class="text-danger"></span>
+                    </div>
+              
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-check"></i> Lưu Cập Nhật</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

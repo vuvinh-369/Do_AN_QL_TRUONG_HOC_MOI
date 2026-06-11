@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Do_AN_QL_TRUONG_HOC.Models.Sinhvien>
+@{
+    var lop = ViewBag.Lop as Do_AN_QL_TRUONG_HOC.Models.Lophoc;
+    var mon = ViewBag.MonHoc as Do_AN_QL_TRUONG_HOC.Models.Monhoc;
+    var bangDiem = ViewBag.BangDiem as Dictionary<int, Do_AN_QL_TRUONG_HOC.Models.Ctdiem>;
+}
+
+<div class="card shadow-sm border-0 mt-3">
+    <div class="card-header bg-white p-3 d-flex justify-content-between align-items-center">
+        <h4 class="text-primary fw-bold mb-0"><i class="fa-solid fa-pen-to-square"></i> Nhập Điểm Lớp Học</h4>
+        <a asp-action="Index" class="btn btn-outline-secondary">Trở về</a>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info fw-bold">Lớp: @lop.TenLop | Môn: @mon.TenMon</div>
+
+        <form asp-action="LuuBangDiem" method="post">
+            <input type="hidden" name="lopId" value="@lop.Id" />
+            <input type="hidden" name="monHocId" value="@mon.Id" />
+
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr><th>Mã SV</th><th>Họ Tên</th><th>Quá Trình (40%)</th><th>Thi (60%)</th><th>Tổng Kết</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var sv in Model)
+                    {
+                        var d = bangDiem.ContainsKey(sv.Id) ? bangDiem[sv.Id] : null;
+                        <tr class="student-row">
+                            <td>@sv.MaSv <input type="hidden" name="SinhVienId" value="@sv.Id" /></td>
+                            <td>@sv.TenSv</td>
+                            <td><input type="number" step="0.1" min="0" max="10" name="DiemQt_@sv.Id" value="@d?.DiemQuaTrinh" class="form-control diem-qt" /></td>
+                            <td><input type="number" step="0.1" min="0" max="10" name="DiemCk_@sv.Id" value="@d?.DiemCuoiKy" class="form-control diem-ck" /></td>
+                            <td class="fw-bold fs-5 text-success tong-ket">@(d?.DiemTb ?? 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary btn-lg w-100">LƯU BẢNG ĐIỂM</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Tính điểm tự động ngay khi gõ
+    document.querySelectorAll('.diem-qt, .diem-ck').forEach(input => {
+        input.addEventListener('input', function() {
+            let row = this.closest('tr');
+            let qt = parseFloat(row.querySelector('.diem-qt').value) || 0;
+            let ck = parseFloat(row.querySelector('.diem-ck').value) || 0;
+            let total = (qt * 0.4 + ck * 0.6).toFixed(1);
+            row.querySelector('.tong-ket').innerText = total;
+        });
+    });
+</script>

@@ -1,0 +1,30 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Ctdiem
+
+@{
+    ViewData["Title"] = "Xác nhận xóa";
+}
+
+<div class="container mt-5">
+    <div class="card border-danger shadow-sm col-md-6 mx-auto">
+        <div class="card-header bg-danger text-white fw-bold">
+            <i class="fa-solid fa-triangle-exclamation"></i> CẢNH BÁO XÓA ĐIỂM
+        </div>
+        <div class="card-body">
+            <p>Bạn có chắc chắn muốn xóa điểm của sinh viên <strong>@Model.SinhVien.TenSv</strong> môn <strong>@Model.MonHoc.TenMon</strong> không?</p>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-6">Điểm Quá Trình:</dt>
+                <dd class="col-sm-6 text-primary fw-bold">@Model.DiemQuaTrinh</dd>
+                <dt class="col-sm-6">Điểm Cuối Kỳ:</dt>
+                <dd class="col-sm-6 text-danger fw-bold">@Model.DiemCuoiKy</dd>
+            </dl>
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

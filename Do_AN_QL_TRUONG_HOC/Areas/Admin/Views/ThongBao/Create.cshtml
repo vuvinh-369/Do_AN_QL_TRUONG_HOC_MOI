@@ -1,0 +1,44 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Thongbao
+@{
+    ViewData["Title"] = "Gửi thông báo"; Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="card shadow-sm border-0 col-md-8">
+        <div class="card-header bg-primary text-white fw-bold">Soạn thông báo mới</div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="fw-bold">Đối tượng nhận:</label>
+                    <select name="targetType" id="targetType" class="form-select" onchange="toggleUserSelect()">
+                        <option value="All">Tất cả mọi người</option>
+                        <option value="SinhVien">Tất cả Sinh viên</option>
+                        <option value="GiangVien">Tất cả Giảng viên</option>
+                        <option value="Personal">Cá nhân cụ thể</option>
+                    </select>
+                </div>
+                <div class="mb-3" id="userSelect" style="display:none;">
+                    <label class="fw-bold">Chọn tài khoản:</label>
+                    <select name="taiKhoanId" asp-items="ViewBag.TaiKhoanList" class="form-select"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Tiêu đề:</label>
+                    <input asp-for="TieuDeTb" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Nội dung:</label>
+                    <textarea asp-for="NoiDungTb" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary fw-bold">Gửi thông báo</button>
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleUserSelect() {
+        var type = document.getElementById("targetType").value;
+        document.getElementById("userSelect").style.display = (type === "Personal") ? "block" : "none";
+    }
+</script>

@@ -1,0 +1,42 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Ctdiem
+
+@{
+    ViewData["Title"] = "Chi Tiết Điểm Số";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-info fw-bold"><i class="fa-solid fa-file-invoice"></i> Phiếu Ghi Nhận Điểm Số</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Trở về danh sách</a>
+</div>
+
+<div class="card border-0 shadow-sm col-md-8">
+    <div class="card-body p-0">
+        <table class="table table-bordered mb-0">
+            <tbody>
+                <tr>
+                    <th class="bg-light w-35 p-3">Mã & Tên Sinh Viên</th>
+                    <td class="fw-bold text-dark p-3">@Model.SinhVien?.MaSv - @Model.SinhVien?.TenSv</td>
+                </tr>
+                <tr>
+                    <th class="bg-light p-3">Học Phần Học</th>
+                    <td class="p-3 text-muted fw-bold">@Model.MonHoc?.TenMon</td>
+                </tr>
+                <tr>
+                    <th class="bg-light p-3">Điểm Quá Trình (30%)</th>
+                    <td class="p-3">@Model.DiemQuaTrinh</td>
+                </tr>
+                <tr>
+                    <th class="bg-light p-3">Điểm Cuối Kỳ (70%)</th>
+                    <td class="p-3">@Model.DiemCuoiKy</td>
+                </tr>
+                <tr class="table-primary">
+                    <th class="p-3 text-primary fw-bold">KẾT QUẢ ĐIỂM TB</th>
+                    <td class="p-3 fw-bold text-primary fs-5">@Model.DiemTb</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white border-0 text-end p-3">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary px-4 fw-bold"><i class="fa-solid fa-pen-to-square"></i> Chỉnh sửa đầu điểm</a>
+    </div>
+</div>

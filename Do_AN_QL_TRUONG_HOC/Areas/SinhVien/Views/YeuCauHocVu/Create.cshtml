@@ -1,0 +1,35 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Yecauhocvu
+
+@{
+    ViewData["Title"] = "Gửi yêu cầu";
+    Layout = "~/Areas/SinhVien/Views/Shared/_LayoutSinhVien.cshtml";
+}
+
+<div class="container-fluid mt-3 px-0">
+    <div class="card border-0 shadow-sm col-md-8 mx-auto">
+        <div class="card-header bg-primary text-white fw-bold">Gửi yêu cầu học vụ</div>
+        <div class="card-body p-4">
+            <form asp-action="Create">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Loại yêu cầu</label>
+                    <select asp-for="LoaiYcHv" class="form-select" required>
+                        <option value="Khác">Khác</option>
+                        <option value="Giấy xác nhận">Giấy xác nhận</option>
+                        <option value="Phúc khảo">Phúc khảo</option>
+                        <option value="Đăng ký học phần">Đăng ký học phần</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tiêu đề</label>
+                    <input asp-for="TieuDeYcHv" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nội dung chi tiết</label>
+                    <textarea asp-for="NoiDungYcHv" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary fw-bold px-4">Gửi yêu cầu</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

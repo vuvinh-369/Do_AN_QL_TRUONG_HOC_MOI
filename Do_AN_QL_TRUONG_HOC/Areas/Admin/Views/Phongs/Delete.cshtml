@@ -1,0 +1,34 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Phong
+
+@{
+    ViewData["Title"] = "Xóa Phòng Học";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-danger fw-bold"><i class="fa-solid fa-triangle-exclamation"></i> Gỡ Bỏ Hạ Tầng Cơ Sơ</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Hủy lệnh</a>
+</div>
+
+<div class="alert alert-danger shadow-sm col-md-7" role="alert">
+    <h4 class="alert-heading fw-bold"><i class="fa-solid fa-dumpster-fire"></i> Xác nhận gỡ bỏ!</h4>
+    <p>Bạn có chắc chắn muốn xóa phòng ban <strong>@Model.TenPhong (@Model.MaPhong)</strong> khỏi hệ thống sơ đồ trường?</p>
+    <hr>
+
+    <dl class="row mb-0 mt-3 text-dark">
+        <dt class="col-sm-4">Mã Phòng học:</dt>
+        <dd class="col-sm-8 fw-bold text-primary">@Model.MaPhong</dd>
+
+        <dt class="col-sm-4 mt-2">Tên gọi:</dt>
+        <dd class="col-sm-8 mt-2">@Model.TenPhong</dd>
+
+        <dt class="col-sm-4 mt-2">Trạng thái phòng:</dt>
+        <dd class="col-sm-8 mt-2 fw-bold text-danger">@Model.TrangThai</dd>
+    </dl>
+</div>
+
+<div class="col-md-7 mt-3">
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger px-4 fw-bold"><i class="fa-solid fa-trash"></i> Đồng ý xóa khỏi sơ đồ</button>
+    </form>
+</div>

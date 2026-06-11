@@ -1,0 +1,57 @@
+﻿@model Do_AN_QL_TRUONG_HOC.Models.Lophoc
+
+@{
+    ViewData["Title"] = "Thêm Lớp Học";
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header text-white" style="background-color: #387c53;">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-plus-square me-2"></i> Thiết Lập Lớp Học Mới</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="MaLop" class="control-label fw-bold mb-2">Mã Lớp Học</label>
+                        <input asp-for="MaLop" class="form-control p-2" placeholder="VD: DH21PM01..." />
+                        <span asp-validation-for="MaLop" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="TenLop" class="control-label fw-bold mb-2">Tên Lớp Học</label>
+                        <input asp-for="TenLop" class="form-control p-2" placeholder="Nhập tên lớp (VD: Phần mềm 1 - K21)..." />
+                        <span asp-validation-for="TenLop" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="KhoaId" class="control-label fw-bold mb-2">Khoa Quản Lý</label>
+                        <select asp-for="KhoaId" class="form-select p-2" asp-items="ViewBag.KhoaId">
+                            <option value="">-- Chọn khoa trực thuộc --</option>
+                        </select>
+                        <span asp-validation-for="KhoaId" class="text-danger"></span>
+                    </div>
+
+                    <hr class="text-muted" />
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-secondary px-4"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                        <button type="submit" class="btn px-4 text-white fw-bold" style="background-color: #387c53;"><i class="fa-solid fa-save"></i> Lưu Lớp Học</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-light border shadow-sm text-muted" role="alert">
+            <i class="fa-solid fa-circle-info text-info me-2"></i> <strong>Lưu ý:</strong> Đảm bảo <strong>Mã Lớp Học</strong> không được trùng lặp. Tên lớp học nên bao gồm tên ngành và khóa học để dễ quản lý.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
